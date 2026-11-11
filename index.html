@@ -360,15 +360,20 @@ a:hover{border-bottom-color:var(--umber)}
 .step p + p{margin-top:.6rem}
 .step ul{margin:.6rem 0 0 1.1rem;font-size:.94rem}
 
+/* mobile: true 2-across grid so images sit side by side in rows */
 .board{
-  columns:2; column-gap:.5rem; margin-top:1.25rem;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.5rem; margin-top:1.25rem;
 }
-@media(min-width:44rem){ .board{columns:4; column-gap:.6rem} }
 .board img{
-  width:100%; height:auto; display:block; border-radius:4px;
-  break-inside:avoid; margin-bottom:.5rem; background:var(--card);
+  width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center top;
+  display:block; border-radius:4px; background:var(--card);
 }
-@media(min-width:44rem){ .board img{margin-bottom:.6rem} }
+/* desktop: keep the 4-column masonry look */
+@media(min-width:44rem){
+  .board{display:block; columns:4; column-gap:.6rem}
+  .board img{aspect-ratio:auto; height:auto; break-inside:avoid; margin-bottom:.6rem}
+}
 .board-empty{
   border:1px dashed var(--line); border-radius:6px; padding:2.5rem 1.5rem;
   text-align:center; color:var(--sage); font-size:.85rem; margin-top:1.25rem;
