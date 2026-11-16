@@ -792,9 +792,48 @@ a:hover{border-bottom-color:var(--umber)}
 <div class="section-label">Thursday 3 June</div>
 <div class="grid grid-2">
 <div class="card">
-<h3>Welcome event <span class="tbc">Details to come</span></h3>
-<p>We will be having a welcome event on Thursday the 3rd June, more details to come!</p>
+<h3>Welcome afternoon at Ulu Cliffhouse</h3>
+<p>We've booked out the Pool Club at Ulu Cliffhouse for the afternoon, so the whole space is ours. There are 24 sun beds and a pool if you'd like a swim, and food will be coming out all afternoon.</p>
 </div>
+</div>
+<div class="venue-grid is-three">
+<img alt="Yellow umbrellas and palms above the ocean at Ulu Cliffhouse" loading="lazy" src="images/welcome-1.webp"/>
+<img alt="Day beds beside the pool at Ulu Cliffhouse" loading="lazy" src="images/welcome-2.webp"/>
+<img alt="Ulu Cliffhouse from above, on the cliff over the beach" loading="lazy" src="images/welcome-3.webp"/>
+</div>
+<div class="grid grid-3">
+<div class="card">
+<h3>When</h3>
+<p><strong>Thursday 3 June<br/>4:00pm - 8:00pm</strong></p>
+<p>Come down whenever suits within those times, and stay for sunset.</p>
+</div>
+<div class="card">
+<h3>Where</h3>
+<p><strong>Ulu Cliffhouse - Pool Club</strong><br/>Jl. Labuansait No.315, Pecatu<br/>Uluwatu, Bali 80361</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ulu+Cliffhouse+Jl.+Labuansait+No.315+Pecatu" target="_blank" rel="noopener">Open in Google Maps &#8599;</a></p>
+</div>
+<div class="card">
+<h3>Dress code</h3>
+<p><strong>Cocktail</strong></p>
+<p>Dress up a little for sunset. If you're keen for a swim, bring your swimmers and a change of clothes.</p>
+</div>
+</div>
+<div class="grid grid-2" style="margin-top:1rem">
+<div class="card">
+<h3>Food &amp; drinks</h3>
+<p>Food is on us and will keep coming all afternoon. Drinks aren't included, but the bar will be open for you to buy your own.</p>
+<p>Please let us know any dietary requirements when you RSVP.</p>
+</div>
+<div class="card">
+<h3>Getting there</h3>
+<p>Ulu Cliffhouse is on Jalan Labuansait, the main road through Uluwatu, near Padang Padang and Blue Point. Grab or Gojek is the easiest way there, or ask your hotel to arrange a driver.</p>
+<p>From the airport allow around 45 minutes to an hour, as Bali traffic can be slow in the afternoon.</p>
+</div>
+</div>
+<div class="card" style="margin-top:1rem">
+<h3>Bringing family or partners?</h3>
+<p>If you have family travelling with you to help look after little ones, or partners who won't be at the wedding, they are welcome to come along. Please add them in your RSVP so we can finalise numbers for the venue.</p>
+<p>Ulu Cliffhouse is an adults only venue and hotel, so unfortunately little ones won't be able to come.</p>
 </div>
 <div class="section-label" style="margin-top:3rem">Saturday 5 June</div>
 <div class="grid grid-2">
@@ -1571,7 +1610,12 @@ a:hover{border-bottom-color:var(--umber)}
 <input id="we-no" name="welcome_event" type="radio" value="no"/>
 <label for="we-no">No, just the wedding</label>
 </div>
-<p class="field-hint">Details to come, but let us know now so we can plan numbers.</p>
+<p class="field-hint">Ulu Cliffhouse Pool Club, 4:00pm - 8:00pm. Cocktail dress.</p>
+</div>
+<div class="field">
+<label for="welcomeExtras">Anyone joining you for the welcome only?</label>
+<input id="welcomeExtras" name="welcome_extras" type="text" placeholder="e.g. Sam (partner), Jo (my mum)"/>
+<p class="field-hint">Family helping with little ones, or partners who won't be at the wedding, are welcome on the Thursday. Adults only, as Ulu Cliffhouse doesn't allow children.</p>
 </div>
 <div class="field">
 <label>Recovery — Sunday 6 June <span class="req">*</span></label>
@@ -2012,6 +2056,7 @@ const AUD_TO_IDR     = 12600;   /* checked September 2026 - update before the tr
       phone:         form.phone.value.trim() || null,
       attending:     attending.value,
       welcome_event: welcome ? welcome.value : null,
+      welcome_extras: (form.welcome_extras && form.welcome_extras.value.trim()) || null,
       recovery_event: recovery ? recovery.value : null,
       // readable summaries so the Supabase table stays scannable
       guest_names:   party.slice(1).map(p => p.name).join(', ') || null,
