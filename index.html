@@ -131,6 +131,69 @@ a:hover{border-bottom-color:var(--umber)}
 }
 
 /* ═══════════════════════════════════════════════════════════
+   QUESTIONS / CONTACT (site search)
+   ═══════════════════════════════════════════════════════════ */
+.ask-wrap{max-width:38rem;margin:0 auto;text-align:center}
+.ask-rant{
+  font-family:var(--display); font-weight:300; font-style:italic;
+  font-size:clamp(1.7rem,5.5vw,2.5rem); line-height:1.15; color:var(--soil);
+}
+.ask-sub{
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--terracotta); margin:1.1rem 0 2.25rem; font-weight:500;
+}
+.ask-form{text-align:left}
+.ask-label{
+  display:block; font-size:.62rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--sage); margin-bottom:.5rem;
+}
+.ask-box{
+  display:flex; align-items:center; gap:.65rem;
+  background:#fff; border:1px solid var(--line); border-radius:3px;
+  padding:0 .9rem; color:var(--terracotta); transition:border-color .2s;
+}
+.ask-box:focus-within{border-color:var(--terracotta)}
+.ask-box input{
+  flex:1; min-width:0; border:none; background:none; outline:none;
+  font-family:var(--body); font-size:1rem; font-weight:300; color:var(--soil);
+  padding:.9rem 0; -webkit-appearance:none; appearance:none;
+}
+.ask-box input::-webkit-search-cancel-button{-webkit-appearance:none}
+.ask-clear{
+  background:none; border:none; cursor:pointer; color:var(--sage);
+  font-size:1.4rem; line-height:1; padding:.2rem .1rem;
+}
+.ask-clear:hover{color:var(--terracotta)}
+.ask-chips{display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin-top:1rem}
+.ask-chips button{
+  font-family:var(--body); font-size:.6rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--terracotta); background:none; cursor:pointer;
+  border:1px solid var(--terracotta); border-radius:99px; padding:.45rem .85rem;
+  transition:background .2s, color .2s;
+}
+.ask-chips button:hover{background:var(--terracotta); color:var(--salt)}
+.ask-count{font-size:.78rem; color:var(--sage); margin-top:1.75rem; min-height:1.2em}
+.ask-results{list-style:none; margin:.75rem 0 0; padding:0; text-align:left}
+.ask-results li{margin:0 0 .6rem}
+.ask-hit{
+  display:block; width:100%; text-align:left; cursor:pointer;
+  background:var(--card); border:1px solid transparent; border-radius:6px;
+  padding:1rem 1.2rem; font-family:var(--body); color:var(--soil);
+  transition:border-color .2s;
+}
+.ask-hit:hover,.ask-hit:focus-visible{border-color:var(--terracotta)}
+.ask-where{
+  display:block; font-size:.58rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--terracotta); margin-bottom:.35rem; font-weight:500;
+}
+.ask-title{display:block; font-family:var(--display); font-size:1.15rem; line-height:1.25; margin-bottom:.3rem}
+.ask-snip{display:block; font-size:.86rem; line-height:1.55; opacity:.82}
+.ask-results mark{background:var(--blush); color:inherit; padding:0 .1em; border-radius:2px}
+.ask-flash{animation:askflash 2.2s ease}
+@keyframes askflash{0%,40%{box-shadow:0 0 0 3px var(--apricot); background-color:var(--blush)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.ask-flash{animation:none; outline:3px solid var(--apricot)}}
+
+/* ═══════════════════════════════════════════════════════════
    TABS
    ═══════════════════════════════════════════════════════════ */
 .tabs{
@@ -718,6 +781,7 @@ a:hover{border-bottom-color:var(--umber)}
 <button aria-controls="stay" aria-selected="false" class="tab" id="tab-stay" role="tab">Stay</button>
 <button aria-controls="guide" aria-selected="false" class="tab" id="tab-guide" role="tab">Bali Guide</button>
 <button aria-controls="rsvp" aria-selected="false" class="tab tab-rsvp" id="tab-rsvp" role="tab">RSVP</button>
+<button aria-controls="contact" aria-selected="false" class="tab" id="tab-contact" role="tab">Questions? Contact Us</button>
 </div>
 </nav>
 <main class="wrap">
@@ -1654,6 +1718,40 @@ a:hover{border-bottom-color:var(--umber)}
 </div>
 </div>
 </section>
+<!-- ─────────────────────── QUESTIONS / CONTACT ─────────────────────── -->
+<section aria-labelledby="tab-contact" class="panel" id="contact" role="tabpanel" tabindex="-1">
+<div class="page-band">
+<img alt="Terracotta stone" loading="lazy" src="images/stone-terracotta.jpg"/>
+<div class="page-band-in">
+<h1>Questions?</h1>
+<div class="pb-meta">Contact us</div>
+</div>
+</div>
+<div class="wrap-in">
+<div class="ask-wrap">
+<p class="ask-rant">Fuck off with your questions, everything is answered on here.</p>
+<p class="ask-sub">Use the search bar or open your eyes.</p>
+<form class="ask-form" id="askForm" role="search" onsubmit="return false">
+<label class="ask-label" for="askInput">Search the whole website</label>
+<div class="ask-box">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input autocomplete="off" enterkeyhint="search" id="askInput" placeholder="Try visa, dress code, flights..." type="search"/>
+<button aria-label="Clear search" class="ask-clear" id="askClear" type="button" hidden>&times;</button>
+</div>
+</form>
+<div class="ask-chips" id="askChips">
+<button type="button" data-q="wear">What to wear</button>
+<button type="button" data-q="visa">Visa</button>
+<button type="button" data-q="flights">Flights</button>
+<button type="button" data-q="tip">Tipping</button>
+<button type="button" data-q="airport">Airport</button>
+<button type="button" data-q="RSVP">RSVP</button>
+</div>
+<p class="ask-count" id="askCount" aria-live="polite"></p>
+<ol class="ask-results" id="askResults"></ol>
+</div>
+</div>
+</section>
 </main>
 <footer class="foot">
 <p class="foot-meta">
@@ -1706,6 +1804,7 @@ const AUD_TO_IDR     = 12600;   /* checked September 2026 - update before the tr
     }
   }
 
+  window.showTab = show;
   tabs.forEach(t => t.addEventListener('click', () => show(t.getAttribute('aria-controls'), true)));
 
   /* mobile hamburger */
@@ -2100,6 +2199,132 @@ const AUD_TO_IDR     = 12600;   /* checked September 2026 - update before the tr
       btn.disabled = false; btn.textContent = 'Send RSVP';
     }
   });
+})();
+
+/* ═══════════════ QUESTIONS PAGE: SEARCH THE WHOLE SITE ═══════════════
+   Reads text straight from the other pages at search time, so anything
+   added to the site later is searchable automatically.
+   ════════════════════════════════════════════════════════════════════ */
+(function(){
+  const input   = document.getElementById('askInput');
+  if(!input) return;
+  const results = document.getElementById('askResults');
+  const count   = document.getElementById('askCount');
+  const clear   = document.getElementById('askClear');
+
+  // each of these counts as one searchable block; anything nested inside a
+  // block is folded into it rather than listed twice
+  const BLOCKS = '.stay, .card, h1, h2, h3, h4, p, li, tr, dt, dd, summary, figcaption, blockquote, .section-label, .section-head, .pb-meta';
+  const LABELS = '.section-label, .section-head, h2';
+  const SKIP   = '.hp, #formDone, #formMsg, script, style, select, option';
+
+  const norm = t => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const clean = t => (t || '').replace(/\s+/g, ' ').trim();
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  let index = null;
+  function build(){
+    index = [];
+    document.querySelectorAll('.panel').forEach(panel => {
+      if(panel.id === 'contact') return;
+      const tab = document.getElementById('tab-' + panel.id);
+      const page = tab ? clean(tab.textContent) : panel.id;
+      let label = '';
+      panel.querySelectorAll(BLOCKS).forEach(el => {
+        if(el.closest(SKIP)) return;
+        if(el.matches(LABELS)) label = clean(el.textContent);
+        const parent = el.parentElement && el.parentElement.closest(BLOCKS);
+        if(parent && panel.contains(parent)) return;
+        const text = el.tagName === 'TR'
+          ? [...el.cells].map(c => clean(c.textContent)).filter(Boolean).join(': ')
+          : clean(el.innerText || el.textContent);
+        if(text.length < 3) return;
+        const head = el.querySelector('h3, h4, .stay-name');
+        const title = el.matches('h1,h2,h3,h4,.section-label,.section-head,.stay-name') ? text
+                    : head ? clean(head.textContent) : (label || page);
+        index.push({ el, panel: panel.id, page, label, title, text, n: norm(text), nt: norm(title) });
+      });
+    });
+  }
+
+  function snippet(text, words){
+    const n = norm(text);
+    let at = -1;
+    for(const w of words){ const i = n.indexOf(w); if(i > -1 && (at < 0 || i < at)) at = i; }
+    let start = Math.max(0, at - 60), end = Math.min(text.length, start + 190);
+    if(start > 0){ const sp = text.indexOf(' ', start); if(sp > -1 && sp < at) start = sp + 1; }
+    let out = (start > 0 ? '...' : '') + text.slice(start, end) + (end < text.length ? '...' : '');
+    return highlight(out, words);
+  }
+  function highlight(t, words){
+    let html = esc(t);
+    words.forEach(w => {
+      if(w.length < 2) return;
+      const re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      html = html.replace(re, '<mark>$1</mark>');
+    });
+    return html;
+  }
+
+  function search(q){
+    clear.hidden = !q;
+    results.innerHTML = '';
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    if(!words.length){ count.textContent = ''; return; }
+    if(!index) build();
+    const hits = index
+      .filter(it => words.every(w => it.n.includes(w)))
+      .map(it => {
+        let score = 0;
+        words.forEach(w => {
+          if(it.nt.includes(w)) score += 5;
+          score += Math.min(it.n.split(w).length - 1, 4);
+        });
+        return { it, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 30);
+
+    if(!hits.length){
+      count.textContent = 'Nothing for "' + q + '". Fine, that one might genuinely be a question. Message Georgie or Conor.';
+      return;
+    }
+    count.textContent = hits.length === 30 ? '30+ answers. See, told you.' :
+      hits.length + (hits.length === 1 ? ' answer' : ' answers') + '. See, told you.';
+    hits.forEach(({ it }) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ask-hit';
+      const where = it.label ? it.page + ' · ' + it.label : it.page;
+      b.innerHTML = '<span class="ask-where">' + esc(where) + '</span>' +
+        (it.title !== it.text && it.title !== it.label && it.title !== it.page ? '<span class="ask-title">' + highlight(it.title, words) + '</span>' : '') +
+        '<span class="ask-snip">' + snippet(it.text, words) + '</span>';
+      b.addEventListener('click', () => go(it));
+      li.appendChild(b);
+      results.appendChild(li);
+    });
+  }
+
+  function go(it){
+    if(window.showTab) window.showTab(it.panel, true);
+    // wait for the page swap (and its scroll-to-top) to settle, then jump to the answer
+    setTimeout(() => {
+      const el = it.el;
+      if(!el.offsetParent) return; // hidden (e.g. filtered out) - the page itself is enough
+      el.scrollIntoView({ block: 'center' });
+      el.classList.remove('ask-flash'); void el.offsetWidth; el.classList.add('ask-flash');
+      setTimeout(() => el.classList.remove('ask-flash'), 2400);
+    }, 150);
+  }
+
+  let t;
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => search(input.value.trim()), 120); });
+  input.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(t); search(input.value.trim()); input.blur(); } });
+  clear.addEventListener('click', () => { input.value = ''; search(''); input.focus(); });
+  document.querySelectorAll('#askChips [data-q]').forEach(c => c.addEventListener('click', () => {
+    input.value = c.dataset.q; search(c.dataset.q);
+  }));
 })();
 </script>
 </body>
