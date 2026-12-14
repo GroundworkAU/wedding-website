@@ -716,11 +716,17 @@ a:hover{border-bottom-color:var(--umber)}
 .field-hint{font-size:.78rem;color:var(--sage);margin-top:.4rem;line-height:1.5}
 
 .attend{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.ev{background:var(--card);border-radius:5px;padding:1.35rem 1.25rem 1.25rem;margin-bottom:.75rem}
+.ev-title{font-family:var(--display);font-size:1.45rem;line-height:1.15;color:var(--soil)}
+.ev-meta{font-size:.8rem;color:var(--sage);margin:.3rem 0 1rem;line-height:1.5}
+.ev-extra{margin:1.1rem 0 0}
+#moreEvents[hidden]{display:none}
 .attend input{position:absolute;opacity:0;width:0;height:0}
 .attend label{
-  display:block; text-align:center; cursor:pointer; margin:0;
+  display:flex; align-items:center; justify-content:center; min-height:3.4rem;
+  text-align:center; cursor:pointer; margin:0;
   background:#fff; border:1px solid var(--line); border-radius:3px;
-  padding:1.1rem .75rem; color:var(--soil);
+  padding:.9rem .6rem; line-height:1.4; color:var(--soil);
   font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; transition:all .18s;
 }
 .attend label:hover{border-color:var(--terracotta)}
@@ -1675,9 +1681,10 @@ a:hover{border-bottom-color:var(--umber)}
 </div>
 </div>
 <div class="wrap-in">
-<p class="lede" style="text-align:center;font-size:.75rem">If you can get back to us by <strong>Tuesday 15 December 2026</strong>, that gives us enough time to confirm numbers with the venue.</p>
+<p class="lede" style="text-align:center;max-width:34rem;margin-left:auto;margin-right:auto">If you can get back to us by <strong>Tuesday 15 December</strong>, that gives us time to confirm numbers with the venues.</p>
 <form class="form" id="rsvpForm" novalidate="">
 <div class="form-msg" id="formMsg" role="alert"></div>
+<div class="section-label">Who's coming</div>
 <div class="field">
 <label>How many people are you RSVPing for? <span class="req">*</span></label>
 <select id="partySize" name="party_size">
@@ -1689,7 +1696,7 @@ a:hover{border-bottom-color:var(--umber)}
 </select>
 <p class="field-hint" id="partyHint">We'll send all the details for everyone
       you're RSVPing for to your email address.</p>
-<p class="field-hint">Please note the welcome &amp; the wedding are adult only events.</p>
+<p class="field-hint">The welcome and the wedding are adults only.</p>
 </div>
 <div id="guests"></div>
 <div class="field">
@@ -1702,45 +1709,50 @@ a:hover{border-bottom-color:var(--umber)}
 <input autocomplete="tel" id="phone" name="phone" type="tel"/>
 <p class="field-hint">Useful for anything last-minute while we're all in Bali.</p>
 </div>
-<div class="field">
-<label>The wedding — Saturday 5 June <span class="req">*</span></label>
+<div class="section-label" style="margin-top:2.5rem">The wedding</div>
+<div class="ev">
+<div class="ev-title">The Wedding</div>
+<div class="ev-meta">Saturday 5 June · Teja, Uluwatu · Arrive 4:30pm</div>
 <div class="attend">
 <input id="att-yes" name="attending" required="" type="radio" value="yes"/>
-<label for="att-yes" id="lblAttYes">Yes, we'll be there</label>
+<label for="att-yes" id="lblAttYes">We'll be there</label>
 <input id="att-no" name="attending" type="radio" value="no"/>
-<label for="att-no">Sorry, can't make it</label>
+<label for="att-no">Can't make it</label>
 </div>
-<p class="field-hint">Teja, Uluwatu. Arrive 4:30pm for a 5:00pm start.</p>
 </div>
-<div class="field">
-<label>The welcome event — Thursday 3 June <span class="req">*</span></label>
+<div id="moreEvents" hidden>
+<div class="section-label" style="margin-top:2.5rem">The rest of the week</div>
+<div class="ev">
+<div class="ev-title">Welcome afternoon</div>
+<div class="ev-meta">Thursday 3 June · Ulu Cliffhouse Pool Club · 4:00pm - 8:00pm</div>
 <div class="attend">
 <input id="we-yes" name="welcome_event" type="radio" value="yes"/>
-<label for="we-yes" id="lblWeYes">Yes, count us in</label>
+<label for="we-yes" id="lblWeYes">Count us in</label>
 <input id="we-no" name="welcome_event" type="radio" value="no"/>
-<label for="we-no">No, just the wedding</label>
+<label for="we-no">Just the wedding</label>
 </div>
-<p class="field-hint">Ulu Cliffhouse Pool Club, 4:00pm - 8:00pm. Cocktail dress.</p>
-</div>
-<div class="field">
+<div class="field ev-extra">
 <label for="welcomeExtras">Anyone joining you for the welcome only?</label>
 <input id="welcomeExtras" name="welcome_extras" type="text" placeholder="e.g. Sam (partner), Jo (my mum)"/>
-<p class="field-hint">Family helping with little ones, or partners who won't be at the wedding, are welcome on the Thursday. Adults only, as Ulu Cliffhouse doesn't allow children.</p>
+<p class="field-hint">Partners not coming to the wedding, or family helping with little ones. Adults only.</p>
 </div>
-<div class="field">
-<label>Recovery - Monday 7 June <span class="req">*</span></label>
+</div>
+<div class="ev">
+<div class="ev-title">Recovery</div>
+<div class="ev-meta">Monday 7 June · Slim Summer House · From 2:00pm</div>
 <div class="attend">
 <input id="rec-yes" name="recovery_event" type="radio" value="yes"/>
-<label for="rec-yes" id="lblRecYes">Yes, count us in</label>
+<label for="rec-yes" id="lblRecYes">Count us in</label>
 <input id="rec-no" name="recovery_event" type="radio" value="no"/>
-<label for="rec-no" id="lblRecNo">No, we'll be gone by then</label>
+<label for="rec-no" id="lblRecNo">We'll have left</label>
 </div>
-<p class="field-hint">Something low key the day after. Details to come.</p>
 </div>
+</div>
+<div class="section-label" style="margin-top:2.5rem">A few extras</div>
 <div class="field">
 <label for="accommodation">Where are you staying?</label>
 <input id="accommodation" name="accommodation" type="text"/>
-<p class="field-hint">If you've booked already, it helps us with planning.</p>
+<p class="field-hint">If you've booked already. It helps with planning.</p>
 </div>
 <div class="field">
 <label for="song">A song that'll get you dancing</label>
@@ -2127,10 +2139,10 @@ const AUD_TO_IDR     = 12200;   /* checked 29 November 2026 - update before the 
   function wording(){
     const one = chosen() === 1;
     const set = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
-    set('lblAttYes', one ? "Yes, I'll be there"  : "Yes, we'll be there");
-    set('lblWeYes',  one ? 'Yes, count me in'    : 'Yes, count us in');
-    set('lblRecYes', one ? 'Yes, count me in'    : 'Yes, count us in');
-    set('lblRecNo',  one ? "No, I'll be gone by then" : "No, we'll be gone by then");
+    set('lblAttYes', one ? "I'll be there" : "We'll be there");
+    set('lblWeYes',  one ? 'Count me in'   : 'Count us in');
+    set('lblRecYes', one ? 'Count me in'   : 'Count us in');
+    set('lblRecNo',  one ? "I'll have left" : "We'll have left");
     set('partyHint', one
       ? "We'll send all the details to your email address."
       : "We'll send all the details for everyone you're RSVPing for to your email address.");
@@ -2146,6 +2158,20 @@ const AUD_TO_IDR     = 12200;   /* checked 29 November 2026 - update before the 
     const diet = dietEl && !dietEl.closest('.diet-box').hidden ? dietEl.value.trim() : '';
     return { name, dietary: diet || null };
   });
+})();
+
+/* ═══════════════ RSVP: other events only once the wedding is a yes ═══════════════ */
+(function(){
+  const more = document.getElementById('moreEvents');
+  if(!more) return;
+  document.querySelectorAll('input[name="attending"]').forEach(r =>
+    r.addEventListener('change', () => {
+      const yes = r.value === 'yes' && r.checked;
+      more.hidden = !yes;
+      if(!yes) more.querySelectorAll('input').forEach(i => {
+        if(i.type === 'radio') i.checked = false; else i.value = '';
+      });
+    }));
 })();
 
 /* ═══════════════ RSVP FORM → SUPABASE ═══════════════ */
